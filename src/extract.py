@@ -1,0 +1,22 @@
+import requests
+
+
+def extract_weather():
+
+    url = "https://api.open-meteo.com/v1/forecast"
+
+    params = {
+        "latitude": 41.88,
+        "longitude": -87.63,
+        "current": [
+            "temperature_2m",
+            "relative_humidity_2m",
+            "wind_speed_10m"
+        ]
+    }
+
+    response = requests.get(url, params=params)
+
+    data = response.json()
+
+    return data
